@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f81646_566fb163",
+        "filename": "sgdisk.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-18T05:30:27Z",
+      "side": 1,
+      "message": "`sgdisk_read()` 在 `recovery` 进程内直接调用，但 3 处错误返回分支（`return 8/9/10`）均未恢复 `STDOUT_FILENO`/`STDERR_FILENO` 且泄漏 `stdout_fd`/`stderr_fd`/`silence`，会永久静默 recovery 进程日志。请使用 RAII guard 或统一清理路径确保所有分支均恢复并关闭这 3 个 FD。",
+      "revId": "34eaaefc6bb90db4dd9468dc6c4b3b6220e51711",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7470f0e2_83271db4",
+        "filename": "sgdisk.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-18T05:30:27Z",
+      "side": 1,
+      "message": "成功路径同样遗漏了 `close(stdout_fd)` 与 `close(stderr_fd)`，每次调用固定泄漏 2 个文件描述符。",
+      "revId": "34eaaefc6bb90db4dd9468dc6c4b3b6220e51711",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
